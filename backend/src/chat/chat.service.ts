@@ -1,6 +1,6 @@
 import { HttpException, Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { type AiMessage, OpenRouterService } from '../ai/openrouter.service';
+import { type AiMessage, AiService } from '../ai/ai.service';
 import type { Env } from '../config/env';
 import { ChunkSearchService } from '../documents/chunk-search.service';
 import { DocumentsService } from '../documents/documents.service';
@@ -40,7 +40,7 @@ export class ChatService {
     private readonly prisma: PrismaService,
     private readonly documents: DocumentsService,
     private readonly search: ChunkSearchService,
-    private readonly ai: OpenRouterService,
+    private readonly ai: AiService,
     private readonly access: AccessService,
     private readonly preferences: PreferencesService,
     config: ConfigService<Env, true>,

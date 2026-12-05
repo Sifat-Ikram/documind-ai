@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { z } from 'zod';
-import { OpenRouterService } from '../ai/openrouter.service';
+import { AiService } from '../ai/ai.service';
 import { cleanTerms } from './search.utils';
 
 const termsSchema = z.object({ terms: z.array(z.string()).max(30) });
 
 @Injectable()
 export class QueryUnderstandingService {
-  constructor(private readonly ai: OpenRouterService) {}
+  constructor(private readonly ai: AiService) {}
 
   /** 1 AI request: a natural-language request becomes search words (with close synonyms). */
   async terms(query: string, userId?: string): Promise<string[]> {

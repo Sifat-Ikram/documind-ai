@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { z } from 'zod';
-import { OpenRouterService } from '../ai/openrouter.service';
+import { AiService } from '../ai/ai.service';
 import { summarySelect, withUserData } from '../documents/document-select';
 import { DocumentsService } from '../documents/documents.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -15,7 +15,7 @@ export class DocumentCategoriesService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly documents: DocumentsService,
-    private readonly ai: OpenRouterService,
+    private readonly ai: AiService,
   ) {}
 
   /** Only the owner can change a category. null clears it. */

@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/AgentRun.js'
 export type * from './models/Document.js'
 export type * from './models/DocumentChunk.js'
 export type * from './models/Conversation.js'

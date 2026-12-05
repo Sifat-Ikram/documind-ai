@@ -55,6 +55,15 @@ enum AiFeature {
   ANALYSIS
   CHAT
   SEARCH
+  AGENT
+}
+
+enum AgentKind {
+  DOCUMENT_ANALYSIS
+  RESEARCH
+  DATA_EXTRACTION
+  DOCUMENT_COMPARISON
+  REPORT_GENERATION
 }
 
 enum FeedbackType {
@@ -97,10 +106,25 @@ model User {
   lastLoginAt           DateTime?
   lastActiveAt          DateTime?
   aiUsage               AiUsage[]
+  agentRuns             AgentRun[]
   failedProcessing      FailedProcessingLog[]
   feedback              Feedback[]
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
+}
+
+model AgentRun {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instruction String      @db.Text
+  agentKinds  AgentKind[]
+  documentIds String[]
+  plan        Json?
+  result      Json
+  createdAt   DateTime    @default(now())
+
+  @@index([userId, createdAt])
 }
 
 model Document {

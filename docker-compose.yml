@@ -1,0 +1,76 @@
+# Self-hosted stack: PostgreSQL + NestJS API + Next.js frontend.
+#
+#   1. cp backend/.env.example backend/.env   and fill in the values
+#   2. cp frontend/.env.example frontend/.env.local
+#   3. docker compose up -d --build
+#   4. docker compose exec backend npx prisma migrate deploy  (needs the dev image,
+#      see docs/03-deployment.md — the migrate service below is the supported path)
+#
+# In backend/.env use DATABASE_URL=postgresql://documind:documind@db:5432/documind
+# and FRONTEND_URL=http://localhost:3000. Two AI/Cloudinary credentials are
+# required; they are read from backend/.env.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: documind
+      POSTGRES_PASSWORD: documind
+      POSTGRES_DB: documind
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U documind -d documind"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: ./backend
+      target: build
+    command: ["npx", "prisma", "migrate", "deploy"]
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://documind:documind@db:5432/documind
+      DATABASE_URL_UNPOOLED: postgresql://documind:documind@db:5432/documind
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://documind:documind@db:5432/documind
+      DATABASE_URL_UNPOOLED: postgresql://documind:documind@db:5432/documind
+      FRONTEND_URL: http://localhost:3000
+    ports:
+      - "4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:4000
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:

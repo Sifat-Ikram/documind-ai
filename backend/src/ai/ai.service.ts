@@ -10,6 +10,7 @@ import OpenAI from 'openai';
 import type { ZodType } from 'zod';
 import type { Env } from '../config/env';
 import { UsageService, type AiFeatureName } from '../usage/usage.service';
+import { resolveAiConfig } from './ai-provider';
 
 export type AiMessage = OpenAI.Chat.ChatCompletionMessageParam;
 
@@ -49,32 +50,53 @@ function parseJsonLoose(raw: string): unknown {
 }
 
 @Injectable()
-export class OpenRouterService {
-  private readonly logger = new Logger(OpenRouterService.name);
+export class AiService {
+  private readonly logger = new Logger(AiService.name);
   private readonly client: OpenAI;
   /** Primary model first, then the configured fallbacks. */
   private readonly models: string[];
+  private readonly provider: string;
 
   constructor(
     config: ConfigService<Env, true>,
     private readonly usage: UsageService,
   ) {
-    const primary = config.get('OPENROUTER_MODEL', { infer: true });
-    const fallbacks = (config.get('OPENROUTER_FALLBACK_MODELS', { infer: true }) ?? '')
-      .split(',')
-      .map((model) => model.trim())
-      .filter(Boolean);
-    this.models = [primary, ...fallbacks.filter((model) => model !== primary)];
-    this.client = new OpenAI({
-      apiKey: config.get('OPENROUTER_API_KEY', { infer: true }),
-      baseURL: 'https://openrouter.ai/api/v1',
-      timeout: 60_000,
-      maxRetries: 1,
-      defaultHeaders: {
-        'HTTP-Referer': config.get('FRONTEND_URL', { infer: true }),
-        'X-Title': 'DocuMind AI',
-      },
+    const resolved = resolveAiConfig({
+      AI_PROVIDER: config.get('AI_PROVIDER', { infer: true }),
+      AI_API_KEY: config.get('AI_API_KEY', { infer: true }),
+      AI_BASE_URL: config.get('AI_BASE_URL', { infer: true }),
+      AI_MODEL: config.get('AI_MODEL', { infer: true }),
+      AI_FALLBACK_MODELS: config.get('AI_FALLBACK_MODELS', { infer: true }),
+      AI_REQUEST_TIMEOUT_MS: config.get('AI_REQUEST_TIMEOUT_MS', {
+        infer: true,
+      }),
+      OPENROUTER_API_KEY: config.get('OPENROUTER_API_KEY', { infer: true }),
+      OPENROUTER_MODEL: config.get('OPENROUTER_MODEL', { infer: true }),
+      OPENROUTER_FALLBACK_MODELS: config.get('OPENROUTER_FALLBACK_MODELS', {
+        infer: true,
+      }),
+      APP_NAME: config.get('APP_NAME', { infer: true }),
+      FRONTEND_URL: config.get('FRONTEND_URL', { infer: true }),
     });
+
+    this.provider = resolved.provider;
+    this.models = resolved.models;
+    this.client = new OpenAI({
+      apiKey: resolved.apiKey,
+      baseURL: resolved.baseUrl,
+      timeout: resolved.timeoutMs,
+      maxRetries: 1,
+      defaultHeaders: resolved.headers,
+    });
+
+    this.logger.log(
+      `AI provider "${resolved.provider}" ready (${resolved.baseUrl}) with models: ${resolved.models.join(', ')}`,
+    );
+  }
+
+  /** Exposed for the health endpoint and admin diagnostics. */
+  get providerInfo() {
+    return { provider: this.provider, models: [...this.models] };
   }
 
   async complete(
@@ -310,7 +332,9 @@ export class OpenRouterService {
   private toHttpError(err: unknown): HttpException {
     if (err instanceof HttpException) return err;
     if (err instanceof OpenAI.APIError) {
-      this.logger.error(`OpenRouter error ${err.status}: ${err.message}`);
+      this.logger.error(
+        `${this.provider} error ${err.status}: ${err.message}`,
+      );
       if (err.status === 429) {
         return new ServiceUnavailableException(
           'The AI model is busy or rate limited. Please try again in a moment.',

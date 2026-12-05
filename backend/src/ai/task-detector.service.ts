@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { z } from 'zod';
 import { type DetectionResult, taskTypeSchema } from './ai.types';
-import { OpenRouterService } from './openrouter.service';
+import { AiService } from './ai.service';
 
 const MIN_CONFIDENCE = 0.5;
 
@@ -35,7 +35,7 @@ const detectionSchema = z.object({
 export class TaskDetectorService {
   private readonly logger = new Logger(TaskDetectorService.name);
 
-  constructor(private readonly ai: OpenRouterService) {}
+  constructor(private readonly ai: AiService) {}
 
   async detect(instruction: string, userId?: string): Promise<DetectionResult> {
     try {

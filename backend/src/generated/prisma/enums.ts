@@ -76,10 +76,22 @@ export const AiFeature = {
   WRITER: 'WRITER',
   ANALYSIS: 'ANALYSIS',
   CHAT: 'CHAT',
-  SEARCH: 'SEARCH'
+  SEARCH: 'SEARCH',
+  AGENT: 'AGENT'
 } as const
 
 export type AiFeature = (typeof AiFeature)[keyof typeof AiFeature]
+
+
+export const AgentKind = {
+  DOCUMENT_ANALYSIS: 'DOCUMENT_ANALYSIS',
+  RESEARCH: 'RESEARCH',
+  DATA_EXTRACTION: 'DATA_EXTRACTION',
+  DOCUMENT_COMPARISON: 'DOCUMENT_COMPARISON',
+  REPORT_GENERATION: 'REPORT_GENERATION'
+} as const
+
+export type AgentKind = (typeof AgentKind)[keyof typeof AgentKind]
 
 
 export const FeedbackType = {

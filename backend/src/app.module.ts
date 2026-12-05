@@ -30,10 +30,19 @@ import { UserDataModule } from './user-data/user-data.module';
 import { AdminModule } from './admin/admin.module';
 import { FeedbackModule } from './feedback/feedback.module';
 import { UsageModule } from './usage/usage.module';
+import { AgentsModule } from './agents/agents.module';
 import { ApiMetricsInterceptor } from './usage/api-metrics.interceptor';
+import { OriginGuard } from './common/guards/origin.guard';
+import { ObserveModule } from './observability/observe';
 
 @Module({
   imports: [
+    // First: Observe instruments the providers registered after it.
+    ObserveModule.forRoot({
+      serviceId: 'documind-api',
+      // Local runs stay quiet; production reports when credentials are set.
+      enabled: process.env.NODE_ENV === 'production',
+    }),
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     PrismaModule,
@@ -62,10 +71,12 @@ import { ApiMetricsInterceptor } from './usage/api-metrics.interceptor';
     UserDataModule,
     UsageModule,
     AdminModule,
-    FeedbackModule
+    FeedbackModule,
+    AgentsModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: OriginGuard },
     { provide: APP_INTERCEPTOR, useClass: ApiMetricsInterceptor },
   ],
 })

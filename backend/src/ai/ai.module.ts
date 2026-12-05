@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { OpenRouterService } from './openrouter.service';
+import { AiService } from './ai.service';
 import { TaskDetectorService } from './task-detector.service';
 import { WorkflowsService } from './workflows.service';
 
 @Module({
-  providers: [OpenRouterService, TaskDetectorService, WorkflowsService],
-  exports: [OpenRouterService, TaskDetectorService, WorkflowsService],
+  providers: [AiService, TaskDetectorService, WorkflowsService],
+  exports: [AiService, TaskDetectorService, WorkflowsService],
 })
 export class AiModule {}

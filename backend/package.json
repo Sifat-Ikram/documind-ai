@@ -24,6 +24,9 @@
     "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./test/jest-e2e.json",
     "postinstall": "prisma generate",
     "embed-fonts": "node scripts/embed-fonts.mjs",
+    "admin:create": "node scripts/create-admin.mjs",
+    "backup:db": "node --env-file-if-exists=.env scripts/db-backup.mjs",
+    "restore:db": "node --env-file-if-exists=.env scripts/db-restore.mjs",
     "migrate:deploy": "prisma migrate deploy"
   },
   "dependencies": {
@@ -47,6 +50,7 @@
     "node-html-parser": "^9.0.7",
     "openai": "^7.53.0",
     "pdf-parse": "^2.4.5",
+    "pg": "^8.23.1",
     "pdfkit": "^0.20.2",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",

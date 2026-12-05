@@ -98,6 +98,7 @@ ALTER TABLE "AiUsage" ADD CONSTRAINT "AiUsage_userId_fkey" FOREIGN KEY ("userId"
 ALTER TABLE "FailedProcessingLog" ADD CONSTRAINT "FailedProcessingLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE "Feedback" ADD CONSTRAINT "Feedback_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
--- The existing account that owns the product gets Admin access.
--- No account is created here; only this one existing row is promoted.
-UPDATE "User" SET "role" = 'ADMIN' WHERE lower("email") = lower('sifatikram@gmail.com');
+-- No admin account is created or promoted here on purpose: the first admin is
+-- provisioned from environment variables with `npm run admin:create`
+-- (ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_NAME), so the deployment is not tied to
+-- any developer's personal account.

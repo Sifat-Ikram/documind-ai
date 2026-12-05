@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored build output copied by scripts/copy-pdf-worker.mjs.
+    "public/pdf.worker.min.mjs",
   ]),
 ]);
 

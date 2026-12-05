@@ -5,10 +5,13 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { ObserveInstrument } from './observability/observe';
 import type { Env } from './config/env';
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    instrument: ObserveInstrument,
+  });
   app.useBodyParser('json', { limit: '4mb' });
   const config = app.get(ConfigService<Env, true>);
 

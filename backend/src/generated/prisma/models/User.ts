@@ -249,6 +249,7 @@ export type UserWhereInput = {
   trashItems?: Prisma.TrashItemListRelationFilter
   notesUpdated?: Prisma.DocumentNoteListRelationFilter
   aiUsage?: Prisma.AiUsageListRelationFilter
+  agentRuns?: Prisma.AgentRunListRelationFilter
   failedProcessing?: Prisma.FailedProcessingLogListRelationFilter
   feedback?: Prisma.FeedbackListRelationFilter
 }
@@ -284,6 +285,7 @@ export type UserOrderByWithRelationInput = {
   trashItems?: Prisma.TrashItemOrderByRelationAggregateInput
   notesUpdated?: Prisma.DocumentNoteOrderByRelationAggregateInput
   aiUsage?: Prisma.AiUsageOrderByRelationAggregateInput
+  agentRuns?: Prisma.AgentRunOrderByRelationAggregateInput
   failedProcessing?: Prisma.FailedProcessingLogOrderByRelationAggregateInput
   feedback?: Prisma.FeedbackOrderByRelationAggregateInput
 }
@@ -322,6 +324,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   trashItems?: Prisma.TrashItemListRelationFilter
   notesUpdated?: Prisma.DocumentNoteListRelationFilter
   aiUsage?: Prisma.AiUsageListRelationFilter
+  agentRuns?: Prisma.AgentRunListRelationFilter
   failedProcessing?: Prisma.FailedProcessingLogListRelationFilter
   feedback?: Prisma.FeedbackListRelationFilter
 }, "id" | "email">
@@ -391,6 +394,7 @@ export type UserCreateInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -426,6 +430,7 @@ export type UserUncheckedCreateInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -461,6 +466,7 @@ export type UserUpdateInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -496,6 +502,7 @@ export type UserUncheckedUpdateInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -612,6 +619,20 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutAgentRunsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAgentRunsInput, Prisma.UserUncheckedCreateWithoutAgentRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAgentRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAgentRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAgentRunsInput, Prisma.UserUncheckedCreateWithoutAgentRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAgentRunsInput
+  upsert?: Prisma.UserUpsertWithoutAgentRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAgentRunsInput, Prisma.UserUpdateWithoutAgentRunsInput>, Prisma.UserUncheckedUpdateWithoutAgentRunsInput>
 }
 
 export type UserCreateNestedOneWithoutDocumentsInput = {
@@ -918,6 +939,162 @@ export type UserUpdateOneWithoutFeedbackNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFeedbackInput, Prisma.UserUpdateWithoutFeedbackInput>, Prisma.UserUncheckedUpdateWithoutFeedbackInput>
 }
 
+export type UserCreateWithoutAgentRunsInput = {
+  id?: string
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  isBlocked?: boolean
+  blockedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  analyses?: Prisma.AnalysisCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
+  collections?: Prisma.CollectionCreateNestedManyWithoutOwnerInput
+  collectionMemberships?: Prisma.CollectionMemberCreateNestedManyWithoutUserInput
+  sharesReceived?: Prisma.DocumentShareCreateNestedManyWithoutUserInput
+  sharesGiven?: Prisma.DocumentShareCreateNestedManyWithoutSharedByInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput
+  views?: Prisma.DocumentViewCreateNestedManyWithoutUserInput
+  generations?: Prisma.GeneratedDocumentCreateNestedManyWithoutUserInput
+  conversions?: Prisma.ConversionJobCreateNestedManyWithoutUserInput
+  preferences?: Prisma.UserPreferenceCreateNestedOneWithoutUserInput
+  versionsCreated?: Prisma.DocumentVersionCreateNestedManyWithoutCreatedByInput
+  trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
+  notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
+  aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
+  feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAgentRunsInput = {
+  id?: string
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  isBlocked?: boolean
+  blockedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  analyses?: Prisma.AnalysisUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
+  collections?: Prisma.CollectionUncheckedCreateNestedManyWithoutOwnerInput
+  collectionMemberships?: Prisma.CollectionMemberUncheckedCreateNestedManyWithoutUserInput
+  sharesReceived?: Prisma.DocumentShareUncheckedCreateNestedManyWithoutUserInput
+  sharesGiven?: Prisma.DocumentShareUncheckedCreateNestedManyWithoutSharedByInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput
+  views?: Prisma.DocumentViewUncheckedCreateNestedManyWithoutUserInput
+  generations?: Prisma.GeneratedDocumentUncheckedCreateNestedManyWithoutUserInput
+  conversions?: Prisma.ConversionJobUncheckedCreateNestedManyWithoutUserInput
+  preferences?: Prisma.UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  versionsCreated?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutCreatedByInput
+  trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
+  notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
+  aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
+  feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAgentRunsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAgentRunsInput, Prisma.UserUncheckedCreateWithoutAgentRunsInput>
+}
+
+export type UserUpsertWithoutAgentRunsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAgentRunsInput, Prisma.UserUncheckedUpdateWithoutAgentRunsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAgentRunsInput, Prisma.UserUncheckedCreateWithoutAgentRunsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAgentRunsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAgentRunsInput, Prisma.UserUncheckedUpdateWithoutAgentRunsInput>
+}
+
+export type UserUpdateWithoutAgentRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  analyses?: Prisma.AnalysisUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
+  collections?: Prisma.CollectionUpdateManyWithoutOwnerNestedInput
+  collectionMemberships?: Prisma.CollectionMemberUpdateManyWithoutUserNestedInput
+  sharesReceived?: Prisma.DocumentShareUpdateManyWithoutUserNestedInput
+  sharesGiven?: Prisma.DocumentShareUpdateManyWithoutSharedByNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput
+  views?: Prisma.DocumentViewUpdateManyWithoutUserNestedInput
+  generations?: Prisma.GeneratedDocumentUpdateManyWithoutUserNestedInput
+  conversions?: Prisma.ConversionJobUpdateManyWithoutUserNestedInput
+  preferences?: Prisma.UserPreferenceUpdateOneWithoutUserNestedInput
+  versionsCreated?: Prisma.DocumentVersionUpdateManyWithoutCreatedByNestedInput
+  trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
+  notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
+  aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
+  feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAgentRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  analyses?: Prisma.AnalysisUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
+  collections?: Prisma.CollectionUncheckedUpdateManyWithoutOwnerNestedInput
+  collectionMemberships?: Prisma.CollectionMemberUncheckedUpdateManyWithoutUserNestedInput
+  sharesReceived?: Prisma.DocumentShareUncheckedUpdateManyWithoutUserNestedInput
+  sharesGiven?: Prisma.DocumentShareUncheckedUpdateManyWithoutSharedByNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput
+  views?: Prisma.DocumentViewUncheckedUpdateManyWithoutUserNestedInput
+  generations?: Prisma.GeneratedDocumentUncheckedUpdateManyWithoutUserNestedInput
+  conversions?: Prisma.ConversionJobUncheckedUpdateManyWithoutUserNestedInput
+  preferences?: Prisma.UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  versionsCreated?: Prisma.DocumentVersionUncheckedUpdateManyWithoutCreatedByNestedInput
+  trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
+  notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
+  aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
+  feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutDocumentsInput = {
   id?: string
   name: string
@@ -948,6 +1125,7 @@ export type UserCreateWithoutDocumentsInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -982,6 +1160,7 @@ export type UserUncheckedCreateWithoutDocumentsInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1032,6 +1211,7 @@ export type UserUpdateWithoutDocumentsInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -1066,6 +1246,7 @@ export type UserUncheckedUpdateWithoutDocumentsInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1100,6 +1281,7 @@ export type UserCreateWithoutConversationsInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -1134,6 +1316,7 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1184,6 +1367,7 @@ export type UserUpdateWithoutConversationsInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -1218,6 +1402,7 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1252,6 +1437,7 @@ export type UserCreateWithoutAnalysesInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -1286,6 +1472,7 @@ export type UserUncheckedCreateWithoutAnalysesInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1336,6 +1523,7 @@ export type UserUpdateWithoutAnalysesInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -1370,6 +1558,7 @@ export type UserUncheckedUpdateWithoutAnalysesInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1404,6 +1593,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -1438,6 +1628,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1488,6 +1679,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -1522,6 +1714,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1556,6 +1749,7 @@ export type UserCreateWithoutTrashItemsInput = {
   versionsCreated?: Prisma.DocumentVersionCreateNestedManyWithoutCreatedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -1590,6 +1784,7 @@ export type UserUncheckedCreateWithoutTrashItemsInput = {
   versionsCreated?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutCreatedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1640,6 +1835,7 @@ export type UserUpdateWithoutTrashItemsInput = {
   versionsCreated?: Prisma.DocumentVersionUpdateManyWithoutCreatedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -1674,6 +1870,7 @@ export type UserUncheckedUpdateWithoutTrashItemsInput = {
   versionsCreated?: Prisma.DocumentVersionUncheckedUpdateManyWithoutCreatedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1708,6 +1905,7 @@ export type UserCreateWithoutVersionsCreatedInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -1742,6 +1940,7 @@ export type UserUncheckedCreateWithoutVersionsCreatedInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1792,6 +1991,7 @@ export type UserUpdateWithoutVersionsCreatedInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -1826,6 +2026,7 @@ export type UserUncheckedUpdateWithoutVersionsCreatedInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1860,6 +2061,7 @@ export type UserCreateWithoutTagsInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -1894,6 +2096,7 @@ export type UserUncheckedCreateWithoutTagsInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1944,6 +2147,7 @@ export type UserUpdateWithoutTagsInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -1978,6 +2182,7 @@ export type UserUncheckedUpdateWithoutTagsInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -2012,6 +2217,7 @@ export type UserCreateWithoutFavoritesInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -2046,6 +2252,7 @@ export type UserUncheckedCreateWithoutFavoritesInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -2096,6 +2303,7 @@ export type UserUpdateWithoutFavoritesInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -2130,6 +2338,7 @@ export type UserUncheckedUpdateWithoutFavoritesInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -2164,6 +2373,7 @@ export type UserCreateWithoutCollectionsInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -2198,6 +2408,7 @@ export type UserUncheckedCreateWithoutCollectionsInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -2248,6 +2459,7 @@ export type UserUpdateWithoutCollectionsInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -2282,6 +2494,7 @@ export type UserUncheckedUpdateWithoutCollectionsInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -2316,6 +2529,7 @@ export type UserCreateWithoutCollectionMembershipsInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -2350,6 +2564,7 @@ export type UserUncheckedCreateWithoutCollectionMembershipsInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -2400,6 +2615,7 @@ export type UserUpdateWithoutCollectionMembershipsInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -2434,6 +2650,7 @@ export type UserUncheckedUpdateWithoutCollectionMembershipsInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -2468,6 +2685,7 @@ export type UserCreateWithoutSharesReceivedInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -2502,6 +2720,7 @@ export type UserUncheckedCreateWithoutSharesReceivedInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -2541,6 +2760,7 @@ export type UserCreateWithoutSharesGivenInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -2575,6 +2795,7 @@ export type UserUncheckedCreateWithoutSharesGivenInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -2625,6 +2846,7 @@ export type UserUpdateWithoutSharesReceivedInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -2659,6 +2881,7 @@ export type UserUncheckedUpdateWithoutSharesReceivedInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -2704,6 +2927,7 @@ export type UserUpdateWithoutSharesGivenInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -2738,6 +2962,7 @@ export type UserUncheckedUpdateWithoutSharesGivenInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -2772,6 +2997,7 @@ export type UserCreateWithoutCommentsInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -2806,6 +3032,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -2856,6 +3083,7 @@ export type UserUpdateWithoutCommentsInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -2890,6 +3118,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -2924,6 +3153,7 @@ export type UserCreateWithoutNotesUpdatedInput = {
   versionsCreated?: Prisma.DocumentVersionCreateNestedManyWithoutCreatedByInput
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -2958,6 +3188,7 @@ export type UserUncheckedCreateWithoutNotesUpdatedInput = {
   versionsCreated?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutCreatedByInput
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3008,6 +3239,7 @@ export type UserUpdateWithoutNotesUpdatedInput = {
   versionsCreated?: Prisma.DocumentVersionUpdateManyWithoutCreatedByNestedInput
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -3042,6 +3274,7 @@ export type UserUncheckedUpdateWithoutNotesUpdatedInput = {
   versionsCreated?: Prisma.DocumentVersionUncheckedUpdateManyWithoutCreatedByNestedInput
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3076,6 +3309,7 @@ export type UserCreateWithoutViewsInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -3110,6 +3344,7 @@ export type UserUncheckedCreateWithoutViewsInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3160,6 +3395,7 @@ export type UserUpdateWithoutViewsInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -3194,6 +3430,7 @@ export type UserUncheckedUpdateWithoutViewsInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3228,6 +3465,7 @@ export type UserCreateWithoutGenerationsInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -3262,6 +3500,7 @@ export type UserUncheckedCreateWithoutGenerationsInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3312,6 +3551,7 @@ export type UserUpdateWithoutGenerationsInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -3346,6 +3586,7 @@ export type UserUncheckedUpdateWithoutGenerationsInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3380,6 +3621,7 @@ export type UserCreateWithoutConversionsInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -3414,6 +3656,7 @@ export type UserUncheckedCreateWithoutConversionsInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3464,6 +3707,7 @@ export type UserUpdateWithoutConversionsInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -3498,6 +3742,7 @@ export type UserUncheckedUpdateWithoutConversionsInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3532,6 +3777,7 @@ export type UserCreateWithoutPreferencesInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -3566,6 +3812,7 @@ export type UserUncheckedCreateWithoutPreferencesInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3616,6 +3863,7 @@ export type UserUpdateWithoutPreferencesInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -3650,6 +3898,7 @@ export type UserUncheckedUpdateWithoutPreferencesInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3684,6 +3933,7 @@ export type UserCreateWithoutAiUsageInput = {
   versionsCreated?: Prisma.DocumentVersionCreateNestedManyWithoutCreatedByInput
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
@@ -3718,6 +3968,7 @@ export type UserUncheckedCreateWithoutAiUsageInput = {
   versionsCreated?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutCreatedByInput
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3768,6 +4019,7 @@ export type UserUpdateWithoutAiUsageInput = {
   versionsCreated?: Prisma.DocumentVersionUpdateManyWithoutCreatedByNestedInput
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
@@ -3802,6 +4054,7 @@ export type UserUncheckedUpdateWithoutAiUsageInput = {
   versionsCreated?: Prisma.DocumentVersionUncheckedUpdateManyWithoutCreatedByNestedInput
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3837,6 +4090,7 @@ export type UserCreateWithoutFailedProcessingInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackCreateNestedManyWithoutUserInput
 }
 
@@ -3871,6 +4125,7 @@ export type UserUncheckedCreateWithoutFailedProcessingInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -3921,6 +4176,7 @@ export type UserUpdateWithoutFailedProcessingInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
 }
 
@@ -3955,6 +4211,7 @@ export type UserUncheckedUpdateWithoutFailedProcessingInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -3989,6 +4246,7 @@ export type UserCreateWithoutFeedbackInput = {
   trashItems?: Prisma.TrashItemCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogCreateNestedManyWithoutUserInput
 }
 
@@ -4023,6 +4281,7 @@ export type UserUncheckedCreateWithoutFeedbackInput = {
   trashItems?: Prisma.TrashItemUncheckedCreateNestedManyWithoutTrashedByInput
   notesUpdated?: Prisma.DocumentNoteUncheckedCreateNestedManyWithoutUpdatedByInput
   aiUsage?: Prisma.AiUsageUncheckedCreateNestedManyWithoutUserInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -4073,6 +4332,7 @@ export type UserUpdateWithoutFeedbackInput = {
   trashItems?: Prisma.TrashItemUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUpdateManyWithoutUserNestedInput
 }
 
@@ -4107,6 +4367,7 @@ export type UserUncheckedUpdateWithoutFeedbackInput = {
   trashItems?: Prisma.TrashItemUncheckedUpdateManyWithoutTrashedByNestedInput
   notesUpdated?: Prisma.DocumentNoteUncheckedUpdateManyWithoutUpdatedByNestedInput
   aiUsage?: Prisma.AiUsageUncheckedUpdateManyWithoutUserNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   failedProcessing?: Prisma.FailedProcessingLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -4134,6 +4395,7 @@ export type UserCountOutputType = {
   trashItems: number
   notesUpdated: number
   aiUsage: number
+  agentRuns: number
   failedProcessing: number
   feedback: number
 }
@@ -4157,6 +4419,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   trashItems?: boolean | UserCountOutputTypeCountTrashItemsArgs
   notesUpdated?: boolean | UserCountOutputTypeCountNotesUpdatedArgs
   aiUsage?: boolean | UserCountOutputTypeCountAiUsageArgs
+  agentRuns?: boolean | UserCountOutputTypeCountAgentRunsArgs
   failedProcessing?: boolean | UserCountOutputTypeCountFailedProcessingArgs
   feedback?: boolean | UserCountOutputTypeCountFeedbackArgs
 }
@@ -4300,6 +4563,13 @@ export type UserCountOutputTypeCountAiUsageArgs<ExtArgs extends runtime.Types.Ex
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountAgentRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AgentRunWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountFailedProcessingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FailedProcessingLogWhereInput
 }
@@ -4343,6 +4613,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   trashItems?: boolean | Prisma.User$trashItemsArgs<ExtArgs>
   notesUpdated?: boolean | Prisma.User$notesUpdatedArgs<ExtArgs>
   aiUsage?: boolean | Prisma.User$aiUsageArgs<ExtArgs>
+  agentRuns?: boolean | Prisma.User$agentRunsArgs<ExtArgs>
   failedProcessing?: boolean | Prisma.User$failedProcessingArgs<ExtArgs>
   feedback?: boolean | Prisma.User$feedbackArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -4411,6 +4682,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   trashItems?: boolean | Prisma.User$trashItemsArgs<ExtArgs>
   notesUpdated?: boolean | Prisma.User$notesUpdatedArgs<ExtArgs>
   aiUsage?: boolean | Prisma.User$aiUsageArgs<ExtArgs>
+  agentRuns?: boolean | Prisma.User$agentRunsArgs<ExtArgs>
   failedProcessing?: boolean | Prisma.User$failedProcessingArgs<ExtArgs>
   feedback?: boolean | Prisma.User$feedbackArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -4440,6 +4712,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     trashItems: Prisma.$TrashItemPayload<ExtArgs>[]
     notesUpdated: Prisma.$DocumentNotePayload<ExtArgs>[]
     aiUsage: Prisma.$AiUsagePayload<ExtArgs>[]
+    agentRuns: Prisma.$AgentRunPayload<ExtArgs>[]
     failedProcessing: Prisma.$FailedProcessingLogPayload<ExtArgs>[]
     feedback: Prisma.$FeedbackPayload<ExtArgs>[]
   }
@@ -4868,6 +5141,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   trashItems<T extends Prisma.User$trashItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$trashItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrashItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notesUpdated<T extends Prisma.User$notesUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notesUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiUsage<T extends Prisma.User$aiUsageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiUsageArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  agentRuns<T extends Prisma.User$agentRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$agentRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   failedProcessing<T extends Prisma.User$failedProcessingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$failedProcessingArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FailedProcessingLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feedback<T extends Prisma.User$feedbackArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$feedbackArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -5751,6 +6025,30 @@ export type User$aiUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.AiUsageScalarFieldEnum | Prisma.AiUsageScalarFieldEnum[]
+}
+
+/**
+ * User.agentRuns
+ */
+export type User$agentRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AgentRun
+   */
+  select?: Prisma.AgentRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AgentRun
+   */
+  omit?: Prisma.AgentRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AgentRunInclude<ExtArgs> | null
+  where?: Prisma.AgentRunWhereInput
+  orderBy?: Prisma.AgentRunOrderByWithRelationInput | Prisma.AgentRunOrderByWithRelationInput[]
+  cursor?: Prisma.AgentRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AgentRunScalarFieldEnum | Prisma.AgentRunScalarFieldEnum[]
 }
 
 /**

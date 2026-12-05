@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { z, type ZodType } from 'zod';
 import type { TaskTypeValue } from './ai.types';
-import { OpenRouterService } from './openrouter.service';
+import { AiService } from './ai.service';
 
 const COMMON_RULES = `You are DocuMind AI, a document analysis assistant.
 
@@ -130,7 +130,7 @@ export interface TaskSection {
 
 @Injectable()
 export class WorkflowsService {
-  constructor(private readonly ai: OpenRouterService) {}
+  constructor(private readonly ai: AiService) {}
 
   titleFor(task: TaskTypeValue): string {
     return WORKFLOWS[task].title;

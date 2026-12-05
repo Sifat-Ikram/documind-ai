@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { HttpException } from '@nestjs/common';
 import { z } from 'zod';
-import { OpenRouterService, type AiMessage } from '../ai/openrouter.service';
+import { AiService, type AiMessage } from '../ai/ai.service';
 import { PreferencesService } from '../preferences/preferences.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { LENGTH_SPEC, TYPE_HINTS, type DocType } from './generator.constants';
@@ -60,7 +60,7 @@ function writerRules(o: { language?: string; tone?: string }) {
 @Injectable()
 export class GeneratorService {
   constructor(
-    private readonly ai: OpenRouterService,
+    private readonly ai: AiService,
     private readonly prisma: PrismaService,
     private readonly limits: GenerationLimitsService,
     private readonly preferences: PreferencesService,

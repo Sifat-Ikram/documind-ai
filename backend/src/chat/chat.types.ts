@@ -1,4 +1,4 @@
-import type { AiMessage } from '../ai/openrouter.service';
+import type { AiMessage } from '../ai/ai.service';
 
 export type ContextMode = 'full' | 'excerpts';
 

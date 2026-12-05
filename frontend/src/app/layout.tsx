@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { AppToaster } from "@/components/ui/toaster";
+import { ErrorReporter } from "@/components/monitoring/error-reporter";
 import { AuthProvider } from "@/context/auth-context";
 import { PreferencesProvider } from "@/context/preferences-context";
 import { themeInitScript } from "@/lib/preferences";
@@ -42,6 +43,7 @@ export default function RootLayout({
           <PreferencesProvider>{children}</PreferencesProvider>
         </AuthProvider>
         <AppToaster />
+        <ErrorReporter />
       </body>
     </html>
   );

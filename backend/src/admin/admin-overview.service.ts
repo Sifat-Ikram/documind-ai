@@ -13,6 +13,7 @@ export const FEATURE_LABELS = {
   ANALYSIS: 'Document Analysis',
   CHAT: 'AI Chat',
   SEARCH: 'AI Search',
+  AGENT: 'AI Agents',
 } as const;
 
 @Injectable()

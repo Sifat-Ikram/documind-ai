@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { FEATURE_LABELS } from './admin-overview.service';
 import type { RangeQueryDto } from './admin.schemas';

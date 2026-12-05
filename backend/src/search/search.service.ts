@@ -6,7 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { AccessService } from '../access/access.service';
-import { OpenRouterService } from '../ai/openrouter.service';
+import { AiService } from '../ai/ai.service';
 import { extractTerms } from '../documents/chunk-search.service';
 import { summarySelect, withUserData } from '../documents/document-select';
 import { Prisma } from '../generated/prisma/client';
@@ -36,7 +36,7 @@ export class SearchService {
     private readonly prisma: PrismaService,
     private readonly access: AccessService,
     private readonly understanding: QueryUnderstandingService,
-    private readonly ai: OpenRouterService,
+    private readonly ai: AiService,
     private readonly preferences: PreferencesService,
   ) {}
 

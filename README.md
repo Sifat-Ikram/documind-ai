@@ -7,7 +7,9 @@ The project is a monorepo with two independent applications that talk to each ot
 ```
 documind-ai/
 ├── frontend/   Next.js 16 app (UI, proxy to the API)
-├── backend/    NestJS 12 API (auth, documents, AI, admin)
+├── backend/    NestJS 12 API (auth, documents, AI, agents, admin)
+├── docs/       Handover documentation (deployment, AI, admin, security...)
+├── docker-compose.yml
 └── README.md   ← this file
 ```
 
@@ -16,6 +18,8 @@ The frontend never calls the backend URL directly: Next.js rewrites every `/api/
 ---
 
 ## Live Demo
+
+> The deployment below is the original developer's reference instance. Nothing in the repository depends on it — see [docs/03-deployment.md](docs/03-deployment.md) to deploy on your own infrastructure.
 
 | | Link |
 | --- | --- |
@@ -29,13 +33,25 @@ The frontend never calls the backend URL directly: Next.js rewrites every `/api/
 
 The admin panel is available at **`/admin`** after signing in through the normal login page. An account only reaches it if its database role is `ADMIN`; the backend enforces this on every admin endpoint, not just in the UI.
 
-|                 |                        |
-| --------------- | ---------------------- |
-| Admin panel URL | `/admin`               |
-| Email           | `sifatikram@gmail.com` |
-| Password        | `sifat123`             |
+| | |
+| --- | --- |
+| **Admin URL** | `/admin` |
+| **Email** | `sifatikram@gmail.com` |
+| **Password** | `sifat123` |
 
-> The migration `20261121140000_admin_panel` promotes `sifatikram@gmail.com` to `ADMIN` automatically. If you re-seed or recreate the database, run that migration (or `prisma migrate deploy`) so the role is applied. Change this password before exposing the app publicly.
+> This is the demo administrator account. Treat it as public and change or remove it before the site is used by real people: change the password in **Settings**, or run `npm run admin:create` with the real owner's email to create a different admin and then demote this one.
+
+To create a fresh administrator on a new database:
+
+```bash
+cd backend
+ADMIN_EMAIL=owner@example.com \
+ADMIN_PASSWORD='a-long-random-password' \
+ADMIN_NAME='Owner' \
+npm run admin:create
+```
+
+Then sign in at `/login`; admin accounts are redirected to `/admin` automatically. The command is idempotent (it creates the account or resets an existing one and grants `ADMIN`). Full guide: [docs/04-admin-setup.md](docs/04-admin-setup.md).
 
 ---
 
@@ -68,7 +84,7 @@ The admin panel is available at **`/admin`** after signing in through the normal
 | Runtime             | **Node.js 24.x**                                                                                                                 |
 | Database            | **PostgreSQL** via **Prisma 7** (`@prisma/adapter-pg`, `prisma-client` generator)                                                |
 | Auth                | **@nestjs/jwt** access tokens + rotating refresh tokens, **bcryptjs** password hashing, **cookie-parser**                        |
-| AI                  | **OpenAI SDK 7** pointed at **OpenRouter** (primary model + fallback list), streaming SSE                                        |
+| AI                  | **OpenAI SDK 7** against any OpenAI-compatible provider (**OpenRouter**, **OpenAI**, **Gemini** or a custom gateway), configurable primary + fallback model chain, streaming SSE |
 | File storage        | **Cloudinary**                                                                                                                   |
 | Document parsing    | **pdf-parse**, **mammoth** (DOCX), plain text                                                                                    |
 | Document generation | **pdfkit**, **docx**                                                                                                             |
@@ -125,7 +141,8 @@ The admin panel is available at **`/admin`** after signing in through the normal
 - **Semantic-ish search** across documents (`/search`) with AI-assisted answers.
 - **AI document generator** (templates, tone/length/language options, save to library).
 - **AI usage tracking** — every call records model, prompt/completion/total tokens, latency, success and errors; surfaced in the admin panel.
-- Model fallback chain (`OPENROUTER_FALLBACK_MODELS`) when the primary model is rate-limited or unavailable.
+- Model fallback chain (`AI_FALLBACK_MODELS`) when the primary model is rate-limited or unavailable.
+- **Agent system** — five specialized agents behind a central orchestrator: document analysis, research (sourced findings kept apart from conclusions), structured data extraction, multi-document comparison and report generation. The orchestrator classifies the request, can combine agents in one run, and returns partial results with per-agent errors. Runs are stored in `AgentRun`, tracked in AI usage analytics, and exposed at `/api/agents/*`.
 
 ### Collaboration & sharing
 
@@ -235,7 +252,7 @@ frontend/
 - **Node.js 24.x** (backend pins `engines.node = 24.x`; Node 20+ works for the frontend)
 - **PostgreSQL** database (Neon/Supabase/local all work)
 - **Cloudinary** account (cloud name, API key, secret)
-- **OpenRouter** API key and a model id
+- An AI provider account and key — OpenRouter, OpenAI, Gemini, or any OpenAI-compatible endpoint (see [docs/05-ai-configuration.md](docs/05-ai-configuration.md))
 
 ### 1. Backend
 
@@ -268,10 +285,12 @@ CLOUDINARY_CLOUD_NAME=...
 CLOUDINARY_API_KEY=...
 CLOUDINARY_API_SECRET=...
 
-# AI (OpenRouter)
-OPENROUTER_API_KEY=sk-or-...
-OPENROUTER_MODEL=deepseek/deepseek-chat-v3-0324:free
-OPENROUTER_FALLBACK_MODELS=openrouter/free
+# AI provider: openrouter | openai | gemini | custom
+AI_PROVIDER=openrouter
+AI_API_KEY=sk-or-...
+AI_MODEL=deepseek/deepseek-chat-v3-0324:free
+AI_FALLBACK_MODELS=openrouter/free
+# AI_BASE_URL=...           # only needed when AI_PROVIDER=custom
 AI_MAX_DOCUMENT_CHARS=40000
 CHAT_CONTEXT_CHARS=12000
 
@@ -279,6 +298,10 @@ CHAT_CONTEXT_CHARS=12000
 GENERATE_GUEST_PER_BROWSER=3
 GENERATE_GUEST_POOL=15
 GENERATE_USER_LIMIT=10
+
+# Optional: NestJS Observe (traces/errors/metrics). Leave both unset to disable.
+# OBSERVE_APP_KEY=...
+# OBSERVE_APP_SECRET=...
 ```
 
 Apply the schema, then run:
@@ -315,9 +338,14 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`. `predev`/`prebu
 
 ### 3. Sign in as admin
 
-1. Open `http://localhost:3000/login`.
-2. Log in with `sifatikram@gmail.com` / `sifat123` (register it first if the database is empty, then run the admin migration, or promote it from `/admin/settings` with another admin account).
-3. You are redirected to `/admin` automatically for admin accounts.
+1. Create the account (from `backend/`):
+
+```bash
+ADMIN_EMAIL=owner@example.com ADMIN_PASSWORD='a-long-random-password' npm run admin:create
+```
+
+2. Open `http://localhost:3000/login` and sign in with that email and password.
+3. You are redirected to `/admin` automatically for admin accounts. More admins can be promoted from `/admin/settings`.
 
 ---
 
@@ -325,9 +353,10 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`. `predev`/`prebu
 
 **Backend**
 
-- Every variable in `backend/src/config/env.ts` is validated by zod at boot. Missing `DATABASE_URL`, `JWT_SECRET` (≥32 chars), Cloudinary keys or `OPENROUTER_API_KEY` stop the process with a readable error.
+- Every variable in `backend/src/config/env.ts` is validated by zod at boot. Missing `DATABASE_URL`, `JWT_SECRET` (≥32 chars), Cloudinary keys, the AI key or the AI model stops the process with a readable error. Legacy `OPENROUTER_*` names are still accepted as aliases for `AI_*`.
 - `FRONTEND_URL` is the only allowed CORS origin and the base for redirect links — set it to the real frontend origin in production.
 - `CRON_SECRET` protects the purge endpoint that Vercel Cron calls.
+- `OBSERVE_APP_KEY` / `OBSERVE_APP_SECRET` are optional. When both are set **and** `NODE_ENV=production`, the API sends traces, errors and metrics to [NestJS Observe](https://observe.nestjs.com); otherwise the module stays inert and nothing leaves the process. The pair is read at boot, so a changed value needs a restart (on Vercel: a redeploy). Without it the logs show `Observe is installed but sends nothing` at startup and the Observe dashboard stays empty.
 
 **Frontend**
 
@@ -347,7 +376,8 @@ All routes are prefixed with `/api`.
 | `/api/users`, `/api/users/preferences`, `/api/users/data` | profile, preferences, data export                                                           |
 | `/api/documents`                                          | CRUD, upload, content, archive, bulk actions, categories, tags, notes, views, comments      |
 | `/api/documents/:id/versions`                             | version history, restore, diff                                                              |
-| `/api/analyses`                                           | run an analysis, list history, fetch result                                                 |
+| `/api/analyses` | run an analysis, list history, fetch result |
+| `/api/agents` | available agents, `POST /agents/run`, run history |
 | `/api/chat`                                               | conversations and streamed messages                                                         |
 | `/api/generate`                                           | AI document generation (guest + user quotas)                                                |
 | `/api/search`                                             | search across documents                                                                     |
@@ -375,20 +405,33 @@ All routes are prefixed with `/api`.
 - `Tag`, `DocumentTag`, `Favorite`, `Category`, `Collection`, `CollectionMember`, `CollectionDocument`.
 - `DocumentShare`, `Comment`, `DocumentNote`, `DocumentView`.
 - `GeneratedDocument`, `GenerationLog`, `ConversionJob`.
-- `UserPreference`, `AiUsage`, `ApiRequestLog`, `FailedProcessingLog`, `Feedback`, `ContactMessage`, `TrashItem`.
+- `UserPreference`, `AgentRun`, `AiUsage`, `ApiRequestLog`, `FailedProcessingLog`, `Feedback`, `ContactMessage`, `TrashItem`.
 
 ---
 
 ## Deployment
 
-The two apps deploy separately; the frontend only needs to know where the backend lives.
+The two apps deploy separately; the frontend only needs to know where the backend lives. Neither app depends on the original developer's Vercel project, database, Cloudinary account or AI key.
+
+Full guides: [deployment](docs/03-deployment.md) · [environment variables](docs/01-environment.md) · [database](docs/02-database.md) · [AI providers](docs/05-ai-configuration.md) · [admin setup](docs/04-admin-setup.md) · [maintenance](docs/06-maintenance.md) · [security](docs/08-security.md) · [handover](docs/07-handover.md).
+
+**Docker Compose (self-hosted)**
+
+```bash
+cp backend/.env.example backend/.env        # fill in AI and Cloudinary keys
+cp frontend/.env.example frontend/.env.local
+docker compose up -d --build
+```
+
+The compose file starts PostgreSQL, applies migrations, then runs the API on `:4000` and the frontend on `:3000`.
 
 **Backend (e.g. Vercel / any Node 24 host)**
 
 1. Set all backend environment variables in the host dashboard (never commit `.env`).
 2. Build with `npm run build`, start with `npm run start:prod`.
-3. Run `npx prisma migrate deploy` against the production database — this also applies the admin role migration.
+3. Run `npx prisma migrate deploy` against the production database, then create the first admin with `ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run admin:create`.
 4. `backend/vercel.json` registers a daily cron (`0 3 * * *`) hitting `/api/cron/purge`; make sure `CRON_SECRET` is set.
+5. Optional monitoring: add `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` to the host's environment variables and redeploy. They live only in the host (and in the git-ignored `backend/.env` locally) — never commit them.
 
 **Frontend (e.g. Vercel)**
 
@@ -398,8 +441,10 @@ The two apps deploy separately; the frontend only needs to know where the backen
 
 **Checklist before going public**
 
-- Change the admin password (`sifatikram@gmail.com` / `sifat123`).
-- Rotate `JWT_SECRET` and use a strong `CRON_SECRET`.
+- Set `NODE_ENV=production` and serve both apps over HTTPS.
+- Generate your own `JWT_SECRET` (≥ 32 chars) and a strong `CRON_SECRET` (≥ 16 chars).
+- Create the admin with your own email and a long password (`npm run admin:create`).
+- Use your own database, Cloudinary account and AI provider key — the demo values are not shipped.
 - Confirm Cloudinary upload restrictions and the AI quota values.
 - Keep `DATABASE_URL` pooled for the app (`DATABASE_URL_UNPOOLED` is used for migrations).
 
@@ -412,10 +457,15 @@ The two apps deploy separately; the frontend only needs to know where the backen
 | `backend/`  | `npm run start:dev`                    | Watch-mode API with `.env` |
 | `backend/`  | `npm run build` / `npm run start:prod` | Production build / run     |
 | `backend/`  | `npm run migrate:deploy`               | Apply Prisma migrations    |
-| `backend/`  | `npm run test` / `npm run test:e2e`    | Jest suites                |
+| `backend/`  | `npm run test` / `npm run test:e2e`    | Jest unit / HTTP e2e suites (`test:e2e` needs `E2E_DATABASE_URL`; without it the suite exits 0 with tests skipped) |
+| `backend/`  | `npm run backup:db`                    | Gzipped JSON backup with retention (pure Node) |
+| `backend/`  | `npm run restore:db -- <snapshot> --yes` | Restore a backup |
+| `backend/`  | `npm run admin:create`                 | Create/reset an admin account |
 | `backend/`  | `npm run lint` / `npm run format`      | oxlint / Prettier          |
 | `backend/`  | `npm run embed-fonts`                  | Embed PDF fonts            |
 | `frontend/` | `npm run dev`                          | Dev server on :3000        |
+| `frontend/` | `npm run test`                         | Jest + React Testing Library |
+| `frontend/` | `npm run lint` / `npm run build`       | ESLint / production build  |
 | `frontend/` | `npm run build` / `npm run start`      | Production build / run     |
 | `frontend/` | `npm run lint`                         | ESLint                     |
 

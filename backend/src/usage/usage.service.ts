@@ -1,7 +1,12 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
-export type AiFeatureName = 'WRITER' | 'ANALYSIS' | 'CHAT' | 'SEARCH';
+export type AiFeatureName =
+  | 'WRITER'
+  | 'ANALYSIS'
+  | 'CHAT'
+  | 'SEARCH'
+  | 'AGENT';
 
 export interface AiUsageEntry {
   userId?: string | null;
