@@ -406,7 +406,9 @@ export function ChartCard({
   return (
     <section
       className={cn(
-        "rounded-2xl border border-border bg-surface p-5 shadow-sm",
+        // min-w-0: a card holding a horizontally scrolling table must be able to
+        // shrink below its content, otherwise the grid track grows past the screen
+        "min-w-0 rounded-2xl border border-border bg-surface p-5 shadow-sm",
         className,
       )}
     >

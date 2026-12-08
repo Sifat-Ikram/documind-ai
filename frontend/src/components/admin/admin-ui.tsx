@@ -113,7 +113,9 @@ export function AdminTable<T>({
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+        {/* no fixed min-width: cells are nowrap, so the table only scrolls
+            when its columns genuinely do not fit the card */}
+        <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-border bg-surface-muted/60">
               {columns.map((column) => (
@@ -208,7 +210,9 @@ export function Panel({
   return (
     <section
       className={cn(
-        "rounded-2xl border border-border bg-surface p-5 shadow-sm",
+        // min-w-0: panels can hold a scrolling table, so they must shrink to
+        // their grid track instead of widening it past the viewport
+        "min-w-0 rounded-2xl border border-border bg-surface p-5 shadow-sm",
         className,
       )}
     >

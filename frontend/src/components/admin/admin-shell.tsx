@@ -207,14 +207,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <Link href="/admin" className="lg:hidden">
             <Logo />
           </Link>
-          <p className="hidden text-sm font-medium text-text-muted sm:block">
+          {/* the page title only appears once the sidebar does, otherwise the bar wraps on tablets */}
+          <p className="hidden truncate text-sm font-medium text-text-muted lg:block">
             DocuMind AI administration
           </p>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <Link
               href="/"
-              className="hidden items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-text-muted transition-colors hover:bg-surface-muted hover:text-text sm:flex"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-text-muted transition-colors hover:bg-surface-muted hover:text-text sm:flex"
             >
               <FiArrowLeft className="size-4" aria-hidden="true" />
               Back Home
@@ -223,7 +224,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <span className="grid size-8 place-items-center rounded-full bg-surface-muted text-sm font-semibold text-text">
                 {initials(user.name)}
               </span>
-              <span className="max-w-36 truncate text-sm font-medium text-text">
+              <span className="max-w-28 truncate text-sm font-medium text-text lg:max-w-36">
                 {user.name}
               </span>
             </span>
@@ -238,7 +239,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               }}
             >
               {!loggingOut && <FiLogOut className="size-4" aria-hidden="true" />}
-              <span className="hidden sm:inline">Log out</span>
+              <span className="hidden whitespace-nowrap sm:inline">Log out</span>
             </Button>
           </div>
         </header>

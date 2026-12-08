@@ -10,7 +10,7 @@ import type { FileType } from "@/types/api";
 function TextBlock({ text, note }: { text: string; note?: string }) {
   return (
     <div>
-      <pre className="max-h-[70vh] overflow-auto whitespace-pre-wrap wrap-break-word rounded-2xl border border-border bg-surface p-5 text-sm leading-relaxed text-text">
+      <pre className="max-h-[70vh] overflow-auto whitespace-pre-wrap wrap-break-word rounded-2xl border border-border bg-surface p-4 text-sm leading-relaxed text-text sm:p-5">
         {text || "No text to show."}
       </pre>
       {note && <p className="mt-2 text-xs text-text-muted">{note}</p>}

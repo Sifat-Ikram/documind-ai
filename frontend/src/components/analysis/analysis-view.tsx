@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FiArrowLeft, FiFileText, FiZap } from "react-icons/fi";
+import { FiArrowLeft, FiCpu, FiFileText, FiZap } from "react-icons/fi";
 import { AnalysisResult } from "@/components/analysis/analysis-result";
 import {
   ProgressSteps,
@@ -165,28 +165,32 @@ export function AnalysisView({ documentId }: { documentId: string }) {
     <div className="space-y-6">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-sm text-text-muted print:hidden"
+        className="flex min-w-0 items-center gap-2 text-sm text-text-muted print:hidden"
       >
         <Link
           href="/documents"
-          className="inline-flex items-center gap-1.5 hover:text-text"
+          className="inline-flex shrink-0 items-center gap-1.5 hover:text-text"
         >
           <FiArrowLeft className="size-4" aria-hidden="true" />
           Documents
         </Link>
-        <span aria-hidden="true">/</span>
+        <span aria-hidden="true" className="shrink-0">
+          /
+        </span>
         <Link
           href={`/documents/${documentId}`}
-          className="max-w-56 truncate hover:text-text"
+          className="min-w-0 max-w-[9rem] truncate hover:text-text sm:max-w-56"
         >
           {document?.originalName ?? "…"}
         </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-text">Analyze</span>
+        <span aria-hidden="true" className="shrink-0">
+          /
+        </span>
+        <span className="shrink-0 text-text">Analyze</span>
       </nav>
 
       <header className="print:hidden">
-        <h1 className="text-3xl font-semibold tracking-tight text-text">
+        <h1 className="text-2xl font-semibold tracking-tight text-text sm:text-3xl">
           Analyze document
         </h1>
         <p className="mt-1.5 max-w-2xl text-sm text-text-muted">
@@ -207,8 +211,17 @@ export function AnalysisView({ documentId }: { documentId: string }) {
             </div>
           </div>
         ) : (
-          <Skeleton className="mt-4 h-14 w-72 rounded-md" />
+          <Skeleton className="mt-4 h-14 w-full max-w-72 rounded-md" />
         )}
+        <div className="mt-3">
+          <Link
+            href={`/agents?documentId=${documentId}`}
+            className={buttonVariants({ variant: "secondary", size: "sm" })}
+          >
+            <FiCpu className="size-4" aria-hidden="true" />
+            Run AI agents on this document
+          </Link>
+        </div>
       </header>
 
       <div className="grid gap-6 xl:grid-cols-3 print:block">

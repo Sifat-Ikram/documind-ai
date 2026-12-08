@@ -6,14 +6,19 @@ import Link from "next/link";
 import { toast } from "sonner";
 import {
   FiCopy,
+  FiCpu,
   FiDownload,
+  FiEdit3,
+  FiLock,
   FiPlus,
   FiSend,
   FiSliders,
   FiSquare,
   FiZap,
 } from "react-icons/fi";
-import { Button } from "@/components/ui/button";
+import { AgentsPanel } from "@/components/agents/agents-panel";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Markdown } from "@/components/ui/markdown";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -119,6 +124,7 @@ export function GeneratorView() {
   const [title, setTitle] = useState("");
   const [optionsOpen, setOptionsOpen] = useState(false);
 
+  const [mode, setMode] = useState<"writer" | "agents">("writer");
   const [input, setInput] = useState("");
   const [runningId, setRunningId] = useState<string | null>(null);
   const [savingId, setSavingId] = useState<string | null>(null);
@@ -478,9 +484,76 @@ export function GeneratorView() {
     .filter(Boolean)
     .join(" · ");
 
+  if (mode === "agents") {
+    return (
+      <div className="flex min-h-screen flex-col">
+        <header className="flex flex-wrap items-center justify-between gap-3 py-5">
+          <SegmentedControl
+            label="AI mode"
+            value={mode}
+            onChange={setMode}
+            options={[
+              { value: "writer", label: "Write", icon: FiEdit3 },
+              { value: "agents", label: "AI Agents", icon: FiCpu },
+            ]}
+          />
+        </header>
+
+        <div className="flex-1 py-4">
+          {authStatus === "authenticated" ? (
+            <AgentsPanel />
+          ) : (
+            <div className="mx-auto max-w-xl overflow-hidden rounded-2xl border border-border bg-surface">
+              <EmptyState
+                icon={FiLock}
+                title="AI agents work on your documents"
+                description="Agents read the files saved in your account, so they need a login. The AI Writer works without an account."
+                action={
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <Link
+                      href="/login"
+                      className={buttonVariants({ size: "sm" })}
+                    >
+                      Log in
+                    </Link>
+                    <Link
+                      href="/register"
+                      className={buttonVariants({ variant: "secondary", size: "sm" })}
+                    >
+                      Create an account
+                    </Link>
+                  </div>
+                }
+              />
+              <div className="border-t border-border p-3 text-center">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setMode("writer")}
+                >
+                  Back to the writer
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="flex flex-wrap items-center justify-end py-5">
+      <header className="flex flex-wrap items-center justify-between gap-3 py-5">
+        <SegmentedControl
+          label="AI mode"
+          value={mode}
+          onChange={setMode}
+          disabled={running}
+          options={[
+            { value: "writer", label: "Write", icon: FiEdit3 },
+            { value: "agents", label: "AI Agents", icon: FiCpu },
+          ]}
+        />
         <Button
           variant="secondary"
           size="sm"
@@ -635,7 +708,7 @@ export function GeneratorView() {
         }}
       >
         {messages.length === 0 && (
-          <div className="mb-3 flex items-center justify-start gap-4">
+          <div className="mb-3 flex flex-wrap items-center gap-2">
             {EXAMPLES.map((example) => (
               <button
                 key={example}

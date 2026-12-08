@@ -36,6 +36,25 @@ const components: Components = {
       {children}
     </blockquote>
   ),
+  // Code and tables can be wider than a phone screen: they scroll inside the bubble
+  pre: ({ children }) => (
+    <pre className="overflow-x-auto rounded-lg bg-surface-muted p-3 text-[0.85em] leading-relaxed">
+      {children}
+    </pre>
+  ),
+  table: ({ children }) => (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-left text-sm">{children}</table>
+    </div>
+  ),
+  th: ({ children }) => (
+    <th className="border border-border-strong bg-surface-muted px-3 py-1.5 font-medium">
+      {children}
+    </th>
+  ),
+  td: ({ children }) => (
+    <td className="border border-border-strong px-3 py-1.5">{children}</td>
+  ),
 };
 
 export function Markdown({

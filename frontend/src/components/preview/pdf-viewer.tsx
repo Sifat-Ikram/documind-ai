@@ -187,7 +187,7 @@ export function PdfViewer({
         fullscreen ? "h-screen rounded-none border-0 bg-bg" : "h-[75vh]",
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border px-2 py-2 sm:px-3">
         <div className="flex items-center gap-1">
           <IconButton
             label="Previous page"
@@ -219,7 +219,7 @@ export function PdfViewer({
           </IconButton>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           <IconButton label="Zoom out" onClick={zoomOut}>
             <FiMinus className="size-4" />
           </IconButton>
@@ -257,7 +257,7 @@ export function PdfViewer({
           if (e.key === "ArrowRight" || e.key === "PageDown") goTo(page + 1);
           if (e.key === "ArrowLeft" || e.key === "PageUp") goTo(page - 1);
         }}
-        className="flex-1 overflow-auto bg-surface-muted p-4 outline-none"
+        className="flex-1 overflow-auto bg-surface-muted p-2 outline-none sm:p-4"
       >
         {loading ? (
           <p className="animate-pulse py-10 text-center text-sm text-text-muted">

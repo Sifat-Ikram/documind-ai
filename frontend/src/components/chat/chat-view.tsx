@@ -259,29 +259,33 @@ export function ChatView({ documentId }: { documentId: string }) {
     <div className="space-y-6">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-sm text-text-muted"
+        className="flex min-w-0 items-center gap-2 text-sm text-text-muted"
       >
         <Link
           href="/documents"
-          className="inline-flex items-center gap-1.5 hover:text-text"
+          className="inline-flex shrink-0 items-center gap-1.5 hover:text-text"
         >
           <FiArrowLeft className="size-4" aria-hidden="true" />
           Documents
         </Link>
-        <span aria-hidden="true">/</span>
+        <span aria-hidden="true" className="shrink-0">
+          /
+        </span>
         <Link
           href={`/documents/${documentId}`}
-          className="max-w-[14rem] truncate hover:text-text"
+          className="min-w-0 max-w-[8rem] truncate hover:text-text sm:max-w-[14rem]"
         >
           {document?.originalName ?? "…"}
         </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-text">Chat</span>
+        <span aria-hidden="true" className="shrink-0">
+          /
+        </span>
+        <span className="shrink-0 text-text">Chat</span>
       </nav>
 
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-text">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight text-text sm:text-3xl">
             Document chat
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-text-muted">
@@ -303,7 +307,7 @@ export function ChatView({ documentId }: { documentId: string }) {
               </div>
             </div>
           ) : (
-            <Skeleton className="mt-4 h-14 w-72 rounded-md" />
+            <Skeleton className="mt-4 h-14 w-full max-w-72 rounded-md" />
           )}
         </div>
         <Button

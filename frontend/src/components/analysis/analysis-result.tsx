@@ -35,7 +35,7 @@ export function AnalysisResult({ analysis }: { analysis: AnalysisDetail }) {
               &ldquo;{analysis.originalInstruction}&rdquo;
             </p>
           </div>
-          <div className="flex gap-2 print:hidden">
+          <div className="flex flex-wrap gap-2 print:hidden">
             <Button
               variant="secondary"
               size="sm"
@@ -93,8 +93,8 @@ export function AnalysisResult({ analysis }: { analysis: AnalysisDetail }) {
           key={`${section.task}-${i}`}
           className="rounded-2xl border border-border bg-surface p-5 sm:p-6"
         >
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-base font-semibold text-text">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="min-w-0 text-base font-semibold text-text">
               {section.title}
             </h2>
             {!section.error && (

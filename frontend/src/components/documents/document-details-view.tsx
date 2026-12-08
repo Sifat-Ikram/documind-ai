@@ -324,17 +324,19 @@ export function DocumentDetailsView({
     <div className="space-y-6">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-sm text-text-muted"
+        className="flex min-w-0 items-center gap-2 text-sm text-text-muted"
       >
         <Link
           href={isOwner ? "/documents" : "/shared"}
-          className="inline-flex items-center gap-1.5 hover:text-text"
+          className="inline-flex shrink-0 items-center gap-1.5 hover:text-text"
         >
           <FiArrowLeft className="size-4" aria-hidden="true" />
           {isOwner ? "Documents" : "Shared with Me"}
         </Link>
-        <span aria-hidden="true">/</span>
-        <span className="max-w-[18rem] truncate text-text">
+        <span aria-hidden="true" className="shrink-0">
+          /
+        </span>
+        <span className="min-w-0 max-w-[12rem] truncate text-text sm:max-w-[18rem]">
           {doc.originalName}
         </span>
       </nav>

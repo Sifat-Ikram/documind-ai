@@ -415,3 +415,54 @@ export type GenerationEvent =
       words: number;
     }
   | { type: "error"; message: string };
+
+export type AgentKind =
+  | "DOCUMENT_ANALYSIS"
+  | "RESEARCH"
+  | "DATA_EXTRACTION"
+  | "DOCUMENT_COMPARISON"
+  | "REPORT_GENERATION";
+
+export interface AgentInfo {
+  kind: AgentKind;
+  title: string;
+  description: string;
+  minDocuments: number;
+}
+
+export interface AgentRunResult {
+  agent: AgentKind;
+  title: string;
+  data?: unknown;
+  markdown?: string;
+}
+
+export interface AgentFailure {
+  agent: AgentKind;
+  error: string;
+}
+
+export interface AgentPlan {
+  agents: AgentKind[];
+  reason: string;
+  problem: string | null;
+  usedFallback: boolean;
+}
+
+export interface AgentRun {
+  id: string;
+  instruction: string;
+  agentKinds: AgentKind[];
+  documentIds: string[];
+  plan: AgentPlan;
+  result: { results: AgentRunResult[]; failures: AgentFailure[] };
+  createdAt: string;
+}
+
+export interface AgentRunsResponse {
+  items: AgentRun[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}

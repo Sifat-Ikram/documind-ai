@@ -44,7 +44,7 @@ export function Modal({
       {open && (
         <motion.div
           key="modal"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -65,7 +65,7 @@ export function Modal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.15 }}
-            className="relative w-full max-w-md rounded-2xl border border-border bg-surface-raised p-6 shadow-xl outline-none"
+            className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-border bg-surface-raised p-5 shadow-xl outline-none sm:p-6"
           >
             <h2 id={titleId} className="text-lg font-semibold text-text">
               {title}

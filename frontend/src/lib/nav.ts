@@ -2,6 +2,7 @@ import type { IconType } from "react-icons";
 import {
   FiArchive,
   FiClock,
+  FiCpu,
   FiFileText,
   FiFolder,
   FiGrid,
@@ -28,6 +29,7 @@ export const HOME_ITEM: NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: FiGrid },
+  { href: "/agents", label: "AI Agents", icon: FiCpu },
   { href: "/documents", label: "My Documents", icon: FiFileText },
   { href: "/collections", label: "Collections", icon: FiFolder },
   { href: "/converter", label: "Document Converter", icon: FiRepeat },

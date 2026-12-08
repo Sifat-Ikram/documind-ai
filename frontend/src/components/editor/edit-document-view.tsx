@@ -79,7 +79,7 @@ export function EditDocumentView({
   if (loading && !data) {
     return (
       <div className="space-y-4" aria-busy="true">
-        <Skeleton className="h-10 w-72" />
+        <Skeleton className="h-10 w-full max-w-72" />
         <Skeleton className="h-[60vh] rounded-2xl" />
       </div>
     );
@@ -106,8 +106,8 @@ export function EditDocumentView({
       </nav>
 
       <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-text">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight text-text sm:text-3xl">
             Edit document
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-text-muted">
@@ -117,7 +117,7 @@ export function EditDocumentView({
             stay as they are, and you can open or restore them any time.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="secondary"
             onClick={() => (touched ? setLeaving(true) : router.push(back))}
