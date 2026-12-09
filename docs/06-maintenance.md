@@ -103,7 +103,7 @@ preferably into a scratch database first.
 | Secret | Effect | Steps |
 | --- | --- | --- |
 | `JWT_SECRET` | Every session is invalidated | Change, restart, ask users to sign in |
-| `AI_API_KEY` | New provider key | Change, restart, run one analysis |
+| `OPENROUTER_API_KEY` | New provider key | Change, restart, run one analysis |
 | `CLOUDINARY_API_SECRET` | New upload signing key | Change in Cloudinary + env, restart |
 | `CRON_SECRET` | Cleanup endpoint token | Change both the env and the cron job |
 | Admin password | Account access | Sign in → Settings → change password, or `npm run admin:create` |

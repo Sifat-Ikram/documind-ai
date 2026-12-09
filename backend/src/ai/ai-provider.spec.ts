@@ -4,9 +4,9 @@ import type { Env } from '../config/env';
 const env = (overrides: Partial<Env> = {}): Env =>
   ({
     AI_PROVIDER: 'openrouter',
-    AI_API_KEY: 'sk-test',
-    AI_MODEL: 'primary/model',
-    AI_FALLBACK_MODELS: 'fallback/one, fallback/two',
+    OPENROUTER_API_KEY: 'sk-test',
+    OPENROUTER_MODEL: 'primary/model',
+    OPENROUTER_FALLBACK_MODELS: 'fallback/one, fallback/two',
     AI_REQUEST_TIMEOUT_MS: 30_000,
     APP_NAME: 'DocuMind AI',
     FRONTEND_URL: 'https://app.example.com',
@@ -20,6 +20,12 @@ describe('resolveAiConfig', () => {
     expect(config.baseUrl).toBe('https://openrouter.ai/api/v1');
     expect(config.headers['X-Title']).toBe('DocuMind AI');
     expect(config.models).toEqual(['primary/model', 'fallback/one', 'fallback/two']);
+  });
+
+  it('reads the key and the model from the OpenRouter variables', () => {
+    const config = resolveAiConfig(env());
+    expect(config.apiKey).toBe('sk-test');
+    expect(config.models[0]).toBe('primary/model');
   });
 
   it('switches to another built-in provider without touching the base URL', () => {
@@ -38,8 +44,8 @@ describe('resolveAiConfig', () => {
       env({
         AI_PROVIDER: 'custom',
         AI_BASE_URL: 'http://127.0.0.1:11434/v1',
-        AI_MODEL: 'llama3',
-        AI_FALLBACK_MODELS: 'llama3, mistral',
+        OPENROUTER_MODEL: 'llama3',
+        OPENROUTER_FALLBACK_MODELS: 'llama3, mistral',
       }),
     );
     expect(config.baseUrl).toBe('http://127.0.0.1:11434/v1');
@@ -47,24 +53,12 @@ describe('resolveAiConfig', () => {
     expect(config.models).toEqual(['llama3', 'mistral']);
   });
 
-  it('falls back to the legacy OpenRouter variables', () => {
-    const config = resolveAiConfig(
-      env({
-        AI_API_KEY: undefined,
-        AI_MODEL: undefined,
-        AI_FALLBACK_MODELS: undefined,
-        OPENROUTER_API_KEY: 'sk-or-legacy',
-        OPENROUTER_MODEL: 'legacy/model',
-        OPENROUTER_FALLBACK_MODELS: 'legacy/free',
-      }),
-    );
-    expect(config.apiKey).toBe('sk-or-legacy');
-    expect(config.models).toEqual(['legacy/model', 'legacy/free']);
-  });
-
   it('fails with a readable error when the configuration is unusable', () => {
-    expect(() => resolveAiConfig(env({ AI_API_KEY: undefined }))).toThrow(
-      /AI_API_KEY/,
+    expect(() => resolveAiConfig(env({ OPENROUTER_API_KEY: '' }))).toThrow(
+      /OPENROUTER_API_KEY/,
+    );
+    expect(() => resolveAiConfig(env({ OPENROUTER_MODEL: '' }))).toThrow(
+      /OPENROUTER_MODEL/,
     );
     expect(() =>
       resolveAiConfig(env({ AI_PROVIDER: 'custom', AI_BASE_URL: undefined })),

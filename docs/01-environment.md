@@ -54,18 +54,17 @@ account. Any Cloudinary plan works; the free tier is enough for evaluation.
 
 | Variable | Required | Notes |
 | --- | --- | --- |
+| `OPENROUTER_API_KEY` | yes | Key for the provider. Comes from the environment only, never from code. Never sent to the browser. |
+| `OPENROUTER_MODEL` | yes | Primary model id. Comes from the environment only. |
+| `OPENROUTER_FALLBACK_MODELS` | no | Comma separated list tried when the primary fails. |
 | `AI_PROVIDER` | no | `openrouter` (default), `openai`, `gemini`, `custom`. |
-| `AI_API_KEY` | yes* | Key for the chosen provider. Never sent to the browser. |
 | `AI_BASE_URL` | conditional | Required for `custom`; optional override for the built-ins. |
-| `AI_MODEL` | yes* | Primary model id. |
-| `AI_FALLBACK_MODELS` | no | Comma separated list tried when the primary fails. |
 | `AI_REQUEST_TIMEOUT_MS` | no | Default `60000`. |
 | `AI_MAX_DOCUMENT_CHARS` | no | Default `40000`; how much document text goes to the model. |
 | `CHAT_CONTEXT_CHARS` | no | Default `12000`; context window for document chat. |
-| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `OPENROUTER_FALLBACK_MODELS` | legacy | Still accepted as aliases so old deployments keep booting. |
 
-\* One of `AI_API_KEY`/`OPENROUTER_API_KEY` and one of
-`AI_MODEL`/`OPENROUTER_MODEL` is required.
+The key and the model are read only from `OPENROUTER_API_KEY` and
+`OPENROUTER_MODEL`. There is no other name to set.
 
 See [05-ai-configuration.md](./05-ai-configuration.md) for provider recipes.
 

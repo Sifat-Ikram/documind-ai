@@ -141,7 +141,7 @@ Then sign in at `/login`; admin accounts are redirected to `/admin` automaticall
 - **Semantic-ish search** across documents (`/search`) with AI-assisted answers.
 - **AI document generator** (templates, tone/length/language options, save to library).
 - **AI usage tracking** — every call records model, prompt/completion/total tokens, latency, success and errors; surfaced in the admin panel.
-- Model fallback chain (`AI_FALLBACK_MODELS`) when the primary model is rate-limited or unavailable.
+- Model fallback chain (`OPENROUTER_FALLBACK_MODELS`) when the primary model is rate-limited or unavailable.
 - **Agent system** — five specialized agents behind a central orchestrator: document analysis, research (sourced findings kept apart from conclusions), structured data extraction, multi-document comparison and report generation. The orchestrator classifies the request, can combine agents in one run, and returns partial results with per-agent errors. Runs are stored in `AgentRun`, tracked in AI usage analytics, and exposed at `/api/agents/*`.
 
 ### Collaboration & sharing
@@ -287,9 +287,10 @@ CLOUDINARY_API_SECRET=...
 
 # AI provider: openrouter | openai | gemini | custom
 AI_PROVIDER=openrouter
-AI_API_KEY=sk-or-...
-AI_MODEL=deepseek/deepseek-chat-v3-0324:free
-AI_FALLBACK_MODELS=openrouter/free
+# Key and model come from these two names only
+OPENROUTER_API_KEY=sk-or-...
+OPENROUTER_MODEL=<model id>
+OPENROUTER_FALLBACK_MODELS=<optional, comma separated>
 # AI_BASE_URL=...           # only needed when AI_PROVIDER=custom
 AI_MAX_DOCUMENT_CHARS=40000
 CHAT_CONTEXT_CHARS=12000
@@ -353,7 +354,7 @@ ADMIN_EMAIL=owner@example.com ADMIN_PASSWORD='a-long-random-password' npm run ad
 
 **Backend**
 
-- Every variable in `backend/src/config/env.ts` is validated by zod at boot. Missing `DATABASE_URL`, `JWT_SECRET` (≥32 chars), Cloudinary keys, the AI key or the AI model stops the process with a readable error. Legacy `OPENROUTER_*` names are still accepted as aliases for `AI_*`.
+- Every variable in `backend/src/config/env.ts` is validated by zod at boot. Missing `DATABASE_URL`, `JWT_SECRET` (≥32 chars), Cloudinary keys, `OPENROUTER_API_KEY` or `OPENROUTER_MODEL` stops the process with a readable error.
 - `FRONTEND_URL` is the only allowed CORS origin and the base for redirect links — set it to the real frontend origin in production.
 - `CRON_SECRET` protects the purge endpoint that Vercel Cron calls.
 - `OBSERVE_APP_KEY` / `OBSERVE_APP_SECRET` are optional. When both are set **and** `NODE_ENV=production`, the API sends traces, errors and metrics to [NestJS Observe](https://observe.nestjs.com); otherwise the module stays inert and nothing leaves the process. The pair is read at boot, so a changed value needs a restart (on Vercel: a redeploy). Without it the logs show `Observe is installed but sends nothing` at startup and the Observe dashboard stays empty.

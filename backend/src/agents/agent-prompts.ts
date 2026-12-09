@@ -1,3 +1,4 @@
+import { languageRule } from '../ai/language';
 import type { AgentDocument } from './agents.types';
 
 export const AGENT_RULES = `You are a specialized agent inside a document intelligence platform.
@@ -7,7 +8,8 @@ Rules:
 - Never invent facts. Base every statement on the documents you were given.
 - When the documents do not contain something, say so explicitly instead of guessing.
 - Reply with ONLY a valid JSON object that matches the requested format. No markdown fences, no commentary.
-- Match the language of the user's instruction unless it asks for another language.`;
+${languageRule(undefined, { verb: 'Reply' })}
+- Never translate the answer unless the instruction asks for it.`;
 
 /** Keeps the prompt inside the model's context window on very long documents. */
 export function formatDocuments(docs: AgentDocument[], maxTotalChars: number): string {

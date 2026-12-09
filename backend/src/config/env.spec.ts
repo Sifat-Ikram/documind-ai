@@ -6,8 +6,8 @@ const base = {
   CLOUDINARY_CLOUD_NAME: 'cloud',
   CLOUDINARY_API_KEY: 'key',
   CLOUDINARY_API_SECRET: 'secret',
-  AI_API_KEY: 'sk-test',
-  AI_MODEL: 'some/model',
+  OPENROUTER_API_KEY: 'sk-or-test',
+  OPENROUTER_MODEL: 'some/model',
 };
 
 describe('validateEnv', () => {
@@ -37,23 +37,18 @@ describe('validateEnv', () => {
     );
   });
 
-  it('requires an AI key or model', () => {
-    const { AI_API_KEY: _key, ...withoutKey } = base;
-    expect(() => validateEnv(withoutKey)).toThrow(/AI_API_KEY/);
+  it('requires an OpenRouter key and model', () => {
+    const { OPENROUTER_API_KEY: _key, ...withoutKey } = base;
+    expect(() => validateEnv(withoutKey)).toThrow(/OPENROUTER_API_KEY/);
 
-    const { AI_MODEL: _model, ...withoutModel } = base;
-    expect(() => validateEnv(withoutModel)).toThrow(/AI_MODEL/);
+    const { OPENROUTER_MODEL: _model, ...withoutModel } = base;
+    expect(() => validateEnv(withoutModel)).toThrow(/OPENROUTER_MODEL/);
   });
 
-  it('still accepts the legacy OpenRouter variable names', () => {
-    const { AI_API_KEY: _key, AI_MODEL: _model, ...rest } = base;
-    const env = validateEnv({
-      ...rest,
-      OPENROUTER_API_KEY: 'sk-or-test',
-      OPENROUTER_MODEL: 'openrouter/free',
-    });
-    expect(env.OPENROUTER_MODEL).toBe('openrouter/free');
-    expect(env.AI_API_KEY).toBeUndefined();
+  it('keeps the OpenRouter values it was given', () => {
+    const env = validateEnv(base);
+    expect(env.OPENROUTER_API_KEY).toBe('sk-or-test');
+    expect(env.OPENROUTER_MODEL).toBe('some/model');
   });
 
   it('requires a base url for a custom provider', () => {

@@ -50,18 +50,18 @@ const envSchema = z
 
     // --- AI provider (provider agnostic) -------------------------------
     AI_PROVIDER: z.enum(AI_PROVIDERS).default('openrouter'),
-    /** Key for the selected provider. Never exposed to the frontend. */
-    AI_API_KEY: z.string().min(1).optional(),
     /** Optional override; defaults are known per provider (see ai-provider.ts). */
     AI_BASE_URL: z.string().min(1).optional(),
-    AI_MODEL: z.string().min(1).optional(),
-    /** Comma separated models tried when the primary one is rate limited. */
-    AI_FALLBACK_MODELS: z.string().optional(),
     AI_REQUEST_TIMEOUT_MS: z.coerce.number().int().min(1000).default(60_000),
 
-    // --- Legacy OpenRouter names (still supported) ---------------------
-    OPENROUTER_API_KEY: z.string().min(1).optional(),
-    OPENROUTER_MODEL: z.string().min(1).optional(),
+    // --- OpenRouter (the only source of the key and the model) ---------
+    /** Key for the provider. Comes from the deployment environment only. */
+    OPENROUTER_API_KEY: z
+      .string()
+      .min(1, 'OPENROUTER_API_KEY is required'),
+    /** Primary model id. */
+    OPENROUTER_MODEL: z.string().min(1, 'OPENROUTER_MODEL is required'),
+    /** Comma separated models tried when the primary one is rate limited. */
     OPENROUTER_FALLBACK_MODELS: z.string().optional(),
 
     AI_MAX_DOCUMENT_CHARS: z.coerce.number().int().min(1000).default(40000),
@@ -77,22 +77,6 @@ const envSchema = z
     OBSERVE_APP_SECRET: z.string().min(1).optional(),
   })
   .superRefine((env, ctx) => {
-    if (!env.AI_API_KEY && !env.OPENROUTER_API_KEY) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['AI_API_KEY'],
-        message:
-          'AI_API_KEY is required (OPENROUTER_API_KEY is accepted as a legacy alias)',
-      });
-    }
-    if (!env.AI_MODEL && !env.OPENROUTER_MODEL) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['AI_MODEL'],
-        message:
-          'AI_MODEL is required (OPENROUTER_MODEL is accepted as a legacy alias)',
-      });
-    }
     if (env.AI_PROVIDER === 'custom' && !env.AI_BASE_URL) {
       ctx.addIssue({
         code: 'custom',

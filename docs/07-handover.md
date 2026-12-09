@@ -51,8 +51,8 @@ each provider.
 - **Cloudinary:** `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`,
   `CLOUDINARY_API_SECRET`. Uploads are signed server-side, so unsigned upload
   presets are not needed.
-- **AI:** `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, optional
-  `AI_FALLBACK_MODELS`/`AI_BASE_URL`. See [05-ai-configuration.md](./05-ai-configuration.md).
+- **AI:** `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` (required), optional
+  `OPENROUTER_FALLBACK_MODELS`, `AI_PROVIDER`/`AI_BASE_URL`. See [05-ai-configuration.md](./05-ai-configuration.md).
 - **Cron:** any scheduler that can `curl` the purge endpoint with
   `Authorization: Bearer $CRON_SECRET`.
 

@@ -22,10 +22,7 @@ const DEFAULT_BASE_URLS: Record<Exclude<AiProviderName, 'custom'>, string> = {
 type AiEnv = Pick<
   Env,
   | 'AI_PROVIDER'
-  | 'AI_API_KEY'
   | 'AI_BASE_URL'
-  | 'AI_MODEL'
-  | 'AI_FALLBACK_MODELS'
   | 'AI_REQUEST_TIMEOUT_MS'
   | 'OPENROUTER_API_KEY'
   | 'OPENROUTER_MODEL'
@@ -41,21 +38,21 @@ const splitModels = (value: string | undefined): string[] =>
     .filter(Boolean);
 
 /**
- * Turns the environment into everything the HTTP client needs. Legacy
- * `OPENROUTER_*` variables still work, so existing deployments keep running
- * after the upgrade.
+ * Turns the environment into everything the HTTP client needs. The key and the
+ * model always come from `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`; nothing is
+ * hardcoded here.
  */
 export function resolveAiConfig(env: AiEnv): ResolvedAiConfig {
   const provider = env.AI_PROVIDER ?? 'openrouter';
-  const apiKey = env.AI_API_KEY || env.OPENROUTER_API_KEY || '';
-  const model = env.AI_MODEL || env.OPENROUTER_MODEL || '';
+  const apiKey = env.OPENROUTER_API_KEY;
+  const model = env.OPENROUTER_MODEL;
   const baseUrl =
     env.AI_BASE_URL ||
     (provider === 'custom' ? '' : DEFAULT_BASE_URLS[provider]);
 
   if (!apiKey) {
     throw new Error(
-      'AI_API_KEY (or the legacy OPENROUTER_API_KEY) is required to start the AI client.',
+      'OPENROUTER_API_KEY is required to start the AI client.',
     );
   }
   if (!baseUrl) {
@@ -64,14 +61,10 @@ export function resolveAiConfig(env: AiEnv): ResolvedAiConfig {
     );
   }
   if (!model) {
-    throw new Error(
-      'AI_MODEL (or the legacy OPENROUTER_MODEL) is required to start the AI client.',
-    );
+    throw new Error('OPENROUTER_MODEL is required to start the AI client.');
   }
 
-  const fallbacks = splitModels(
-    env.AI_FALLBACK_MODELS ?? env.OPENROUTER_FALLBACK_MODELS,
-  );
+  const fallbacks = splitModels(env.OPENROUTER_FALLBACK_MODELS);
   const models = [model, ...fallbacks.filter((item) => item !== model)];
 
   return {

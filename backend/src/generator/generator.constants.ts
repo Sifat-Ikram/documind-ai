@@ -48,7 +48,7 @@ export const TYPE_HINTS: Record<DocType, string> = {
 export type Length = 'SHORT' | 'MEDIUM' | 'LONG';
 
 export const LENGTH_SPEC = {
-  SHORT: { words: 300, maxWords: 380, maxTokens: 2500 },
+  SHORT: { words: 300, maxWords: 380, maxTokens: 4000 },
   MEDIUM: { words: 700, maxWords: 850, maxTokens: 4500 },
   LONG: { words: 1500, maxWords: 1800, maxTokens: 2500 }, // per section
 } as const;

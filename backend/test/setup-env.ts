@@ -32,5 +32,5 @@ setIfMissing('CLOUDINARY_CLOUD_NAME', 'e2e-cloud');
 setIfMissing('CLOUDINARY_API_KEY', 'e2e-key');
 setIfMissing('CLOUDINARY_API_SECRET', 'e2e-secret');
 setIfMissing('AI_PROVIDER', 'openrouter');
-setIfMissing('AI_API_KEY', 'sk-or-e2e-placeholder');
-setIfMissing('AI_MODEL', 'e2e/placeholder-model');
+setIfMissing('OPENROUTER_API_KEY', 'sk-or-e2e-placeholder');
+setIfMissing('OPENROUTER_MODEL', 'e2e/placeholder-model');

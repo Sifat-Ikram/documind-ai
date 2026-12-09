@@ -63,10 +63,7 @@ export class AiService {
   ) {
     const resolved = resolveAiConfig({
       AI_PROVIDER: config.get('AI_PROVIDER', { infer: true }),
-      AI_API_KEY: config.get('AI_API_KEY', { infer: true }),
       AI_BASE_URL: config.get('AI_BASE_URL', { infer: true }),
-      AI_MODEL: config.get('AI_MODEL', { infer: true }),
-      AI_FALLBACK_MODELS: config.get('AI_FALLBACK_MODELS', { infer: true }),
       AI_REQUEST_TIMEOUT_MS: config.get('AI_REQUEST_TIMEOUT_MS', {
         infer: true,
       }),
@@ -343,6 +340,11 @@ export class AiService {
       if (err.status === 401 || err.status === 402) {
         return new BadGatewayException(
           'The AI provider rejected the request (check the API key or credits).',
+        );
+      }
+      if (err.status === 400 || err.status === 404) {
+        return new BadGatewayException(
+          `The AI provider rejected the request (${err.status}). Check that OPENROUTER_MODEL is a valid model id.`,
         );
       }
     } else {
