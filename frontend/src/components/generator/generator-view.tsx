@@ -701,7 +701,7 @@ export function GeneratorView() {
       </div>
 
       <form
-        className="sticky bottom-0 z-20 -mx-4 border-t border-border bg-bg/90 px-4 pb-4 pt-3 backdrop-blur sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:backdrop-blur-none"
+        className="sticky bottom-0 z-20 -mx-4 border-t border-border bg-bg px-4 pb-4 pt-3 sm:mx-0 sm:border-0 sm:px-0"
         onSubmit={(e) => {
           e.preventDefault();
           void send();
